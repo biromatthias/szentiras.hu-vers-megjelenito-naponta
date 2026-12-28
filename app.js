@@ -5,7 +5,8 @@ const fs = require('fs');
 const moment = require('moment-timezone');
 
 const app = express();
-const port = process.env.PORT || 5000; // Port beállítása (környezeti változó vagy 5000)
+const port = process.env.PORT || 5000;
+const apiKey = process.env.SZENTIRAS_API_KEY; // Port beállítása (környezeti változó vagy 5000)
 
 app.use(cors());
 
@@ -75,10 +76,10 @@ function cleanHtml(text) {
 }
 
 async function getVerse(reference, translation = 'SZIT') {
-    const url = `https://szentiras.hu/api/idezet/${reference}/${translation}`;
+    const url = `${process.env.SZENTIRAS_API_URL || 'https://szentiras.eu/api/idezet'}/${encodeURIComponent(reference)}/${encodeURIComponent(translation)}`;
 
     try {
-        const response = await axios.get(url);
+        const response = await axios.get(url, { headers: { 'X-API-Key': apiKey }, timeout: 10000 });
         const data = response.data;
         const verses = data.valasz.versek;
 
@@ -94,7 +95,7 @@ async function getVerse(reference, translation = 'SZIT') {
             title: title,
             text: cleanedText,
             reference: verses[0].hely.szep,
-            translation: data.valasz.forditas.nev
+            translation: (payload.forditas || payload.translation || {}).nev || (payload.forditas || payload.translation || {}).name || translation
         };
 
     } catch (error) {
