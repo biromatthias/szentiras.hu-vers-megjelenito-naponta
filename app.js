@@ -81,7 +81,11 @@ async function getVerse(reference, translation = 'SZIT') {
     try {
         const response = await axios.get(url, { headers: { 'X-API-Key': apiKey }, timeout: 10000 });
         const data = response.data;
-        const verses = data.valasz.versek;
+        const payload = data.valasz || data;
+        const verses = payload.versek || payload.verses || [];
+        if (!verses.length) {
+            throw new Error('Az API nem adott vissza verset.');
+        }
 
         const title = verses[0].szoveg.includes('<em>')
             ? cleanHtml(verses[0].szoveg.split('\n')[0])
