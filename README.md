@@ -1,6 +1,6 @@
 # Bibliai Vers Megjelenítő (Naponta)
 
-Ez az alkalmazás egy bibliai verset jelenít meg naponta egyszer.  A megjelenített vers a `data.json` fájlban található hivatkozásokból kerül kiválasztásra, és a szentiras.hu API-ját használja a vers szövegének lekéréséhez.
+Ez az alkalmazás egy bibliai verset jelenít meg naponta egyszer.  A megjelenített vers a `data.json` fájlban található hivatkozásokból kerül kiválasztásra, és a szentiras.eu API-ját használja a vers szövegének lekéréséhez.
 
 ## Előkészületek 🚀
 
@@ -19,7 +19,7 @@ Ez az alkalmazás egy bibliai verset jelenít meg naponta egyszer.  A megjelení
        // ... többi vers ...
    ]
    ```
-   **Ha más verseket szeretnél megjeleníteni, módosítsd ezt a fájlt.**  A `reference` mezőbe írd be a szentiras.hu API által elfogadható bibliai vers hivatkozást.
+   **Ha más verseket szeretnél megjeleníteni, módosítsd ezt a fájlt.**  A `reference` mezőbe írd be a szentiras.eu API által elfogadható bibliai vers hivatkozást.
 
 4. **`landscape_sunset.jpg` háttérkép:**  A HTML fájl egy háttérképet használ.  **Cseréld le a `landscape_sunset.jpg` elérési útját a saját képfájlra.**  Győződj meg róla, hogy a fájl a megfelelő helyen van, vagy módosítsd az elérési utat a `index_2.0.html` fájlban.
 
@@ -37,7 +37,7 @@ Ez az alkalmazás egy bibliai verset jelenít meg naponta egyszer.  A megjelení
 
 ## Működés 💡
 
-Az alkalmazás naponta egyszer kér be egy új bibliai verset.  A `log.json` fájl tárolja az utoljára megjelenített vers azonosítóját és dátumát.  A szerver ezt ellenőrzi minden kérésnél. Ha új nap van, választ egy verset a `data.json` fájlból, aminek az azonosítója eggyel nagyobb az előzőnél (tehát a soron következőt), és a szentiras.hu API-ját használja a vers szövegének lekéréséhez.  Ellenkező esetben, visszaküldi a `log.json`-ban tárolt verset.
+Az alkalmazás naponta egyszer kér be egy új bibliai verset.  A `log.json` fájl tárolja az utoljára megjelenített vers azonosítóját és dátumát.  A szerver ezt ellenőrzi minden kérésnél. Ha új nap van, választ egy verset a `data.json` fájlból, aminek az azonosítója eggyel nagyobb az előzőnél (tehát a soron következőt), és a szentiras.eu API-ját használja a vers szövegének lekéréséhez.  Ellenkező esetben, visszaküldi a `log.json`-ban tárolt verset.
 
 ## Fordítás módosítása ⚙️
 
@@ -47,7 +47,7 @@ A script alapértelmezésben a SZIT fordítást használja.  Ha másik fordítá
 
 async function getVerse(reference, translation = 'SZIT') #  <- Itt módosíthatod a fordítást
 {
-    const url = `https://szentiras.hu/api/idezet/${reference}/${translation}`;
+    const url = `https://szentiras.eu/api/idezet/${reference}/${translation}`;
     # ...
 ```
 Valamint itt is:
@@ -58,9 +58,9 @@ Valamint itt is:
 
 ## Fontos❗❗❗
 
-Mivel a program a konkrét szentírási részt nyeri ki a szentiras.hu-ból, ezért vesszőhibák, idézőjelhibák és félbehagyott mondatok keletkezhetnek:
+Mivel a program a konkrét szentírási részt nyeri ki a szentiras.eu-ból, ezért vesszőhibák, idézőjelhibák és félbehagyott mondatok keletkezhetnek:
 
-Például: Józsue könyve: [Józsue könyve: 1. fejezet](https://szentiras.hu/SZIT/J%C3%B3zs1) ➡️ [9-es rész](https://szentiras.hu/SZIT/J%C3%B3zs1,9)
+Például: Józsue könyve: [Józsue könyve: 1. fejezet](https://szentiras.eu/SZIT/J%C3%B3zs1) ➡️ [9-es rész](https://szentiras.eu/SZIT/J%C3%B3zs1,9)
 
 Hát nem azt a parancsot adtam neked, `9` hogy légy...
 
@@ -71,7 +71,7 @@ _hogy légy erős és kitartó? Ne félj és ne aggódj tehát, mert az Úr, a t
 
 ## Lehetséges hibák és megoldásaik ⚠️
 
-* **Hiba a vers lekérése közben:**  Ellenőrizd az internetkapcsolatodat, és hogy a szentiras.hu API elérhető-e.
+* **Hiba a vers lekérése közben:**  Ellenőrizd az internetkapcsolatodat, és hogy a szentiras.eu API elérhető-e.
 * **Hiba a `data.json` fájl olvasásakor:**  Ellenőrizd, hogy a `data.json` fájl létezik, és helyes a formátuma.
 * **`log.json` problémák:** A `log.json` fájl törlése megoldhatja a dátummal kapcsolatos problémákat, de a program újrakezdi a versválasztást az első versetől.
 * **Időzóna probléma:** A szerver helyes időzónájának beállítása elengedhetetlen. Ellenőrizd az `app.js` fájlt, a `moment().tz()` függvényben a helyes időzónát kell megadni (pl. `'Europe/Budapest'`, vagy `'UTC'`).
